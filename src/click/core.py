@@ -3146,9 +3146,12 @@ class Option(Parameter):
             return confirm(self.prompt, default)
 
         # If show_default is set to True/False, provide this to `prompt` as well. For
-        # non-bool values of `show_default`, we use `prompt`'s default behavior
+        # non-bool values of `show_default`, pass the string value so the prompt
+        # displays the custom text instead of the actual default value.
         prompt_kwargs: t.Any = {}
         if isinstance(self.show_default, bool):
+            prompt_kwargs["show_default"] = self.show_default
+        elif isinstance(self.show_default, str):
             prompt_kwargs["show_default"] = self.show_default
 
         return prompt(
