@@ -227,10 +227,9 @@ def test_file_surrogates(type, tmp_path):
     path = tmp_path / "\udcff"
 
     # - common case: �': No such file or directory
-    # - special case: Illegal byte sequence
-    # The spacial case is seen with rootless Podman. The root cause is most
-    # likely that the path is handled by a user-space program (FUSE).
-    match = r"(�': No such file or directory|Illegal byte sequence)"
+    # - special case: Illegal byte sequence (Podman/FUSE)
+    # - special case: Invalid or incomplete multibyte or wide character (ZFS)
+    match = r"(�': No such file or directory|Illegal byte sequence|Invalid or incomplete multibyte or wide character)"
     with pytest.raises(click.BadParameter, match=match):
         type.convert(path, None, None)
 
